@@ -1,8 +1,12 @@
 # site
 node 'db.preda.ca' { include role::puppetdb }
 node default {
-  include role::default
-  include profile::packages
+  if $facts['os']['family'] == 'windows' {
+    include role::windows
+  } else {
+    include role::default
+    include profile::packages
+  }
 }
 node 'puppet.preda.ca' { include role::puppetserver }
 node 'web.preda.ca' { include role::webserver }
