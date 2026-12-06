@@ -7,6 +7,10 @@ profile::puppetboard::secret_key: "ENC[PKCS7,MIIBuQYJKoZIhvcNAQcDoIIBqjCCAaYCAQA
 # proxy->Tomcat hop stays encrypted against Tomcat's self-signed cert.
 profile::app_proxy::backend_url: 'https://app-srv1.preda.ca:8443/'
 
+# Front the GL.iNet Comet KVM so its UI gets a trusted cert that survives
+# firmware updates. Full URL: https://web.preda.ca:8444/
+profile::kvm_proxy::backend_url: 'https://10.21.2.40/'
+
 firewalld::default_zone: 'public'
 firewalld::service_ensure: 'running'
 
@@ -50,4 +54,9 @@ firewalld::ports:
     ensure: present
     zone: public
     port: 8443
+    protocol: 'tcp'
+  'Open the KVM reverse-proxy port':
+    ensure: present
+    zone: public
+    port: 8444
     protocol: 'tcp'
