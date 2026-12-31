@@ -14,6 +14,10 @@ class profile::base (
     command => '/bin/localectl set-locale LANG=en_GB',
     unless  => '/bin/localectl | /bin/grep -q "LANG=en_GB"',
   }
+  exec { 'set timezone':
+    command => '/bin/timedatectl set-timezone America/Vancouver',
+    unless  => '/bin/timedatectl | /bin/grep -q "Time zone: America/Vancouver"',
+  }
   package { 'htop':
     ensure => 'present',
   }
